@@ -69,6 +69,15 @@ async def login_page(request: Request):
         name="login.html",
     )
 
+@app.get("/history")
+async def calculation_history_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="history.html",
+    )
+
+
+
 def calculate(operation_name: str, function, numbers: Numbers):
     """Run one arithmetic function and log the result or error."""
     try:

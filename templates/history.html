@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My calculations</title>
+    <link rel="stylesheet" href="/static/auth.css">
+<script src="/static/history.js" defer></script>
+
+</head>
+<body>
+    <main class="auth-card">
+        <h1>My calculations</h1>
+
+        <form id="calculation-form">
+            <h2 id="form-title">Add a calculation</h2>
+
+            <label for="a">First number</label>
+            <input id="a" name="a" type="number" step="any" required>
+
+            <label for="operation">Operation</label>
+            <select id="operation" name="type" required>
+                <option value="Add">Add</option>
+                <option value="Sub">Subtract</option>
+                <option value="Multiply">Multiply</option>
+                <option value="Divide">Divide</option>
+            </select>
+
+            <label for="b">Second number</label>
+            <input id="b" name="b" type="number" step="any" required>
+
+            <button id="save-calculation" type="submit">Add calculation</button>
+            <button id="cancel-edit" type="button" hidden>Cancel edit</button>
+        </form>
+
+        <p id="message" role="status"></p>
+
+        <section>
+            <h2>Saved calculations</h2>
+            <ul id="calculation-list"></ul>
+        </section>
+
+        <section id="calculation-details" hidden>
+            <h2>Calculation details</h2>
+            <p id="detail-text"></p>
+        </section>
+
+        <p><a href="/login">Sign in</a></p>
+    </main>
+</body>
+</html>
