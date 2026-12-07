@@ -81,7 +81,7 @@ jobs:
         with:
           context: .
           load: true
-          tags: keanek98/module13_is601:latest
+          tags: keanek98/module14_is601:latest
 
       - name: Scan Docker image with Trivy
         run: |
@@ -90,8 +90,8 @@ jobs:
             aquasec/trivy:0.65.0 image \
             --severity HIGH,CRITICAL \
             --exit-code 0 \
-            keanek98/module13_is601:latest
+            keanek98/module14_is601:latest
 
       - name: Push Docker image
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: docker push keanek98/module13_is601:latest
+        run: docker push keanek98/module14_is601:latest
